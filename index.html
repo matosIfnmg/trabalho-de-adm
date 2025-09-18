@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráficos Petrobras 4.1</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f5f5f5; }
+    h2 { color: #0b3b52; }
+    .card { background: white; padding: 20px; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    canvas { width: 100% !important; max-width: 600px; height: 350px !important; }
+  </style>
+</head>
+<body>
+  <h1>4.1 Estado Atual — Petrobras</h1>
+
+  <div class="card">
+    <h2>Gráfico 4.1.1 — Fator de Utilização das Refinarias (FUT)</h2>
+    <canvas id="chartFUT"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Gráfico 4.1.2 — Produção de Gasolina e Diesel S-10 (2024)</h2>
+    <canvas id="chartProd"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Gráfico 4.1.3 — Participação do Pré-Sal no óleo processado (2024)</h2>
+    <canvas id="chartPresal"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Gráfico 4.1.4 — Intensidade de Emissões (kg CO₂/carga)</h2>
+    <canvas id="chartEmissions"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Gráfico 4.1.5 — Déficit de Capacidade de Refino</h2>
+    <canvas id="chartCapacity"></canvas>
+  </div>
+
+  <script>
+    // FUT
+    new Chart(document.getElementById('chartFUT'), {
+      type: 'line',
+      data: {
+        labels: ['2023', '2024'],
+        datasets: [{
+          label: 'FUT (%)',
+          data: [92, 93.2],
+          borderColor: 'rgb(11,59,82)',
+          backgroundColor: 'rgba(11,59,82,0.3)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: false, max: 100 } } }
+    });
+
+    // Produção
+    new Chart(document.getElementById('chartProd'), {
+      type: 'bar',
+      data: {
+        labels: ['Gasolina (2024)', 'Diesel S-10 (2024)'],
+        datasets: [{
+          label: 'Produção (bilhões de litros)',
+          data: [24.4, 26.3],
+          backgroundColor: ['#0b3b52', '#1d9bf0']
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // Pré-sal
+    new Chart(document.getElementById('chartPresal'), {
+      type: 'pie',
+      data: {
+        labels: ['Pré-Sal (70%)', 'Outros (30%)'],
+        datasets: [{
+          data: [70, 30],
+          backgroundColor: ['#0b3b52', '#94a3b8']
+        }]
+      }
+    });
+
+    // Emissões
+    new Chart(document.getElementById('chartEmissions'), {
+      type: 'bar',
+      data: {
+        labels: ['2024 (observado)', 'Meta 2030'],
+        datasets: [{
+          label: 'kg CO₂ / carga',
+          data: [36.1, 30],
+          backgroundColor: ['#ef4444', '#22c55e']
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // Capacidade
+    new Chart(document.getElementById('chartCapacity'), {
+      type: 'bar',
+      data: {
+        labels: ['Capacidade atual', 'Necessidade/Demanda'],
+        datasets: [{
+          label: 'Índice (100 = capacidade)',
+          data: [100, 120],
+          backgroundColor: ['#22c55e', '#ef4444']
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  </script>
+</body>
+</html>
